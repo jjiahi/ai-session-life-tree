@@ -66,18 +66,19 @@
   .picker label:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
   .why { display: block; margin: 14px 0 4px; font: 600 15px var(--sans); }
   .why span { font-weight: 400; color: var(--muted); }
-  #why { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--sans); padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; resize: vertical; }
+  #why { width: 100%; box-sizing: border-box; font: 14px/1.4 var(--sans); padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; resize: vertical; }
   #why:focus { outline: 2px solid var(--branch); border-color: var(--branch); }
-  .result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
-  #rank-text { flex: 1 1 220px; font: 600 16px var(--sans); color: var(--ink); background: #fff; border: 1.5px dashed var(--rule); border-radius: 8px; padding: 8px 12px; }
-  #copy { font: 600 15px var(--sans); color: #fff; background: var(--red); border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+  .compose { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 10px; align-items: stretch; }
+  .result { display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 560px) { .compose { grid-template-columns: 1fr; } }
+  #rank-text { flex: 1 1 auto; font: 600 14px/1.35 var(--sans); color: var(--ink); background: #fff; border: 1.5px dashed var(--rule); border-radius: 8px; padding: 8px 12px; }
+  #copy { font: 600 14px var(--sans); color: #fff; background: var(--red); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
   #copy:disabled { background: #b9bfc4; cursor: default; }
   #copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .reveal summary { display: inline-block; cursor: pointer; font: 600 15px var(--sans); color: var(--red); border: 1.5px solid var(--red); border-radius: 8px; padding: 8px 14px; list-style: none; }
   .reveal summary::-webkit-details-marker { display: none; }
   .reveal.locked summary { color: #9aa1a7; border-color: #c9ced2; cursor: not-allowed; }
   .rsteps .opt { font-weight: 400; color: var(--muted); font-size: 15px; }
-  .tally { font: 15px/1.45 var(--sans); color: var(--ink); background: #fff; border: 1px dashed var(--rule); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
   .reveal[open] summary { background: var(--red); color: #fff; }
   .makers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
   .makers div { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; font-family: var(--sans); }
@@ -148,8 +149,8 @@ One AI assistant reported that the News section of the website was missing when 
 <fieldset><legend>3rd</legend><label><input type="radio" name="r3" value="A">A</label><label><input type="radio" name="r3" value="B">B</label><label><input type="radio" name="r3" value="C">C</label></fieldset>
 </div>
 <label class="why" for="why">Why is your first choice the best? <span>(one sentence is enough)</span></label>
-<textarea id="why" rows="2" placeholder="For example: it tells the story most clearly."></textarea>
-<div class="result"><output id="rank-text">Pick a film for each place.</output><button type="button" id="copy" disabled>Copy my ranking</button></div>
+<div class="compose"><textarea id="why" rows="2" placeholder="For example: it tells the story most clearly."></textarea>
+<div class="result"><output id="rank-text">Pick a film for each place.</output><button type="button" id="copy" disabled>Copy my ranking</button></div></div>
 </li>
 <li><h3>See which AI model made each film</h3>
 <p class="note" id="lock-note">Rank all three films first. No sign-in is needed.</p>
@@ -158,11 +159,10 @@ One AI assistant reported that the News section of the website was missing when 
 <div data-f="A"><b>A<em class="you" hidden></em><i class="pl"></i></b><span>Codex, GPT-6.3 Astra</span><small>Thinking effort: high</small></div>
 <div data-f="B"><b>B<em class="you" hidden></em><i class="pl"></i></b><span>Claude, Fable 5.2</span><small>Thinking effort: high</small></div>
 <div data-f="C"><b>C<em class="you" hidden></em><i class="pl"></i></b><span>Claude, Opus 5.5</span><small>Thinking effort: high</small></div>
-</div>
-<p class="tally" id="tally" hidden></p></details>
+</div></details>
 </li>
 <li><h3>Share your ranking <span class="opt">(optional)</span></h3>
-<p class="note">Copy your ranking and paste it in a comment below. To post, sign in with a free GitHub account (GitHub is a website where software projects are kept) and allow the comment service to use it. Anyone can read the comments, and your GitHub name appears beside your comment.</p>
+<p class="note">Copy your ranking and paste it in a comment below. To post, sign in with a free GitHub account. Anyone can read the comments, and your GitHub name appears beside your comment.</p>
 <div id="comments"><script src="https://giscus.app/client.js" data-repo="jjiahi/ai-session-life-tree" data-repo-id="R_kgDOWRb6mw" data-category="Announcements" data-category-id="DIC_kwDOWRb6m84DNZjo" data-mapping="number" data-term="1" data-strict="1" data-reactions-enabled="0" data-emit-metadata="0" data-input-position="top" data-theme="https://jjiahi.github.io/ai-session-life-tree/giscus-theme.css" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
 <noscript><p class="note">Comments need JavaScript. You can also post at <a href="https://github.com/jjiahi/ai-session-life-tree/discussions/1">the discussion on GitHub</a>.</p></noscript></div>
 </li>
@@ -182,18 +182,17 @@ One AI assistant reported that the News section of the website was missing when 
  var rv=document.getElementById('reveal'),ln=document.getElementById('lock-note');
  function lock(){var ok=!btn.disabled;rv.classList.toggle('locked',!ok);ln.hidden=ok;if(!ok)rv.open=false;}
  rv.addEventListener('toggle',function(){if(btn.disabled)rv.open=false;});
- var sent=false,tl=document.getElementById('tally'),AB='https://abacus.jasoncameron.dev',NS='jjiahi-ai-tree',VK='aitree-voted';
+ var sent=false,AB='https://abacus.jasoncameron.dev',NS='jjiahi-ai-tree',VK='aitree-voted';
  function ab(op,k){return fetch(AB+'/'+op+'/'+NS+'/'+k,{cache:'no-store'}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return j.value||0;},function(){return null;});}
  function voted(){try{return localStorage.getItem(VK);}catch(e){return null;}}
  var ORD=['A-B-C','A-C-B','B-A-C','B-C-A','C-A-B','C-B-A'],ORDN=['1st','2nd','3rd'];
  function show(v,r,note){
-  if(v.indexOf(null)>=0){tl.textContent='The live counts could not be loaded just now. '+note;tl.hidden=false;}
   var cnt={A:[0,0,0],B:[0,0,0],C:[0,0,0]},t=0;
   ORD.forEach(function(o,k){var n=v[k]||0;t+=n;o.split('-').forEach(function(f,p){cnt[f][p]+=n;});});
   document.querySelectorAll('.makers [data-f]').forEach(function(d){var f=d.getAttribute('data-f'),p=r.indexOf(f),y=d.querySelector('.you'),pl=d.querySelector('.pl');
    y.textContent='Your '+ORDN[p];y.hidden=false;
    if(v.indexOf(null)<0)pl.innerHTML='<table aria-label="How often film '+f+' was ranked first, second and third"><tr><td>1st</td><td>2nd</td><td>3rd</td></tr><tr><td>'+cnt[f][0]+'</td><td>'+cnt[f][1]+'</td><td>'+cnt[f][2]+'</td></tr></table>';});
-  if(v.indexOf(null)<0){tl.textContent='The small numbers on each card count how often that film was ranked 1st, 2nd and 3rd, from '+t+' ranking'+(t==1?'':'s')+' so far (one per browser). '+note;tl.hidden=false;}}
+ }
  function tally(){var r=[sel(1),sel(2),sel(3)],me=r.join('-'),prev=voted();
   if(!prev){try{localStorage.setItem(VK,r.join(''));}catch(e){}}
   Promise.all(ORD.map(function(o){return ab(!prev&&o==me?'hit':'get','order-'+o);})).then(function(v){show(v,r,prev?'Your ranking from this browser was already counted.':'Your ranking is included.');});}
