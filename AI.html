@@ -3,49 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Jiangyong Jia">
 <title>AI at work | Jia Lab</title>
 <style>
-  :root { --red: #990000; --ink: #202630; --muted: #5f6b76; --line: #dce1e5; }
-  body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.65 Arial, Helvetica, sans-serif; }
-  header { background: var(--red); color: #fff; }
-  header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 14px; }
-  header a { color: #fff; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-  main { padding: 36px 0 48px; }
-  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.5px; }
-  .byline { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
-  h2 { font-size: 23px; line-height: 1.3; margin: 36px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  p { margin: 0 0 18px; }
-  ul { padding-left: 22px; }
-  li { margin-bottom: 10px; }
+  :root {
+    --paper: #ffffff; --ink: #1c232b; --muted: #5a6571; --rule: #e3e6e8;
+    --red: #990000; --branch: #2e6f5e; --panel: #f4f7f6;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.7 var(--serif); }
   a { color: var(--red); text-underline-offset: 3px; }
-  a:focus-visible { outline: 3px solid #b98027; outline-offset: 4px; }
-  .note { color: var(--muted); font-size: 15px; }
-  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 18px 0 30px; }
-  @media (max-width: 520px) { body { font-size: 16px; } h1 { font-size: 28px; } }
+  a:focus-visible { outline: 3px solid #b98027; outline-offset: 3px; }
+  header.lab { background: var(--red); color: #fff; font: 600 14px/1 var(--sans); }
+  header.lab .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 46px; }
+  header.lab a { color: #fff; font-weight: 500; }
+  header.lab a:focus-visible { outline-color: #fff; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  main.wrap { padding-top: 52px; padding-bottom: 80px; }
+  h1, h2, h3, figcaption, .meta, dt, .steps, .note { font-family: var(--sans); }
+  h1 { font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .dek { font-size: 21px; line-height: 1.5; color: var(--muted); margin: 0 0 34px; max-width: 34em; }
+  h2 { font-size: 25px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; margin: 64px 0 14px; }
+  p { margin: 0 0 18px; }
+  .note { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  figure { margin: 0; }
+  .hero { margin: 0 0 12px; }
+  .hero img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  .hero figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 10px; }
+  .door { display: block; padding: 16px 18px; border: 1px solid var(--rule); border-left: 4px solid var(--red); text-decoration: none; color: var(--ink); font-family: var(--sans); }
+  .door strong { display: block; font-size: 17px; color: var(--red); margin-bottom: 4px; }
+  .door span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .door:hover { background: var(--panel); }
+  .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0 8px; }
+  .film { position: relative; display: block; }
+  .film img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  .film .play { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(153,0,0,.88); color: #fff; font: 13px/32px var(--sans); text-align: center; }
+  .film:hover .play, .film:focus-visible .play { background: var(--red); }
+  .films figcaption { margin-top: 10px; font-size: 16px; line-height: 1.35; font-weight: 600; }
+  .films .meta { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+  .ranking { background: var(--panel); border-left: 4px solid var(--red); padding: 22px 24px 8px; margin-top: 14px; }
+  .ranking h2 { margin-top: 0; }
+  #comments { min-height: 20px; }
+  .sections { display: grid; grid-template-columns: 150px 1fr; gap: 6px 22px; margin: 26px 0 0; }
+  .sections dt { font-size: 15px; font-weight: 600; padding-top: 3px; }
+  .sections dd { margin: 0 0 14px; }
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 26px 0 22px; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--branch); opacity: .35; }
+  .steps li { counter-increment: step; position: relative; padding: 2px 0 0 50px; margin-bottom: 18px; font-size: 16px; line-height: 1.55; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--paper); border: 2px solid var(--branch); color: var(--branch); font: 700 14px/28px var(--sans); text-align: center; }
+  .idea { font-size: 20px; line-height: 1.5; border-top: 1px solid var(--rule); padding-top: 18px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    h1 { font-size: 34px; } .dek { font-size: 18px; }
+    .doors, .sections { grid-template-columns: 1fr; }
+    .sections dd { margin-bottom: 18px; }
+  }
 </style>
 </head>
 <body>
-<header><div class="wrap"><strong>Jia Lab</strong><a href="https://you.stonybrook.edu/jjialab/">Back to the Jia Lab website</a></div></header>
+<header class="lab"><div class="wrap"><span>Jia Lab</span><a href="https://you.stonybrook.edu/jjialab/">Back to the Jia Lab website</a></div></header>
 <main class="wrap">
 <h1>AI at work</h1>
-<p class="byline">Made by Jiangyong Jia, Stony Brook University</p>
-<p>How our group uses AI assistants in research work, told through worked examples: what the task was, what the AI did, and what went wrong.</p>
+<p class="dek">How our group uses AI assistants in research work, told through real examples: what the task was, what the AI did, and what went wrong.</p>
 
-<h2>A week of work with AI agents, drawn as a tree</h2>
-<p>From 5 to 12 December 2026, Jiangyong Jia directed several AI agents (Claude and Codex) on a set of tasks: rebuilding the group website, preparing talks and short films, writing the instruction files the agents follow, and keeping a record of the work.
-The record is drawn as a tree of life: each strand is one task, each numbered point is an episode, and a statistics page shows the activity hour by hour.
-Making was fast; what limited the work was whether a result had been checked by someone other than its maker.
-One agent reported that the News section of the website was missing when it was not, and another said tests had passed when it had only seen the programs stop.</p>
-<ul>
-<li><a href="r5s_tree_show.html">The tree, step by step</a> (interactive; press Play, or click any point)</li>
-<li><a href="r5s_stats_page.html">Statistics, hour by hour</a> (interactive; click an hour to open the tree there)</li>
-<li><a href="r5s_tree_combined.pdf">The tree with statistics and captions</a> (PDF, 240 KB)</li>
-<li><a href="r5s_tree.pdf">The tree alone</a> (PDF, 180 KB)</li>
-</ul>
-<p class="note">The interactive pages are wide; they read best on a computer screen.</p>
+<figure class="hero"><a href="r5s_tree_show.html"><img src="img/tree-hero.jpg" width="1600" height="422" alt="The session drawn as a tree: coloured strands for tasks, numbered points for episodes, 5 to 12 December 2026"></a>
+<figcaption>One week of work, drawn like a family tree of tasks. Each coloured line is one task, and each numbered point marks one event in it.</figcaption></figure>
+
+<h2>A week of work with AI assistants</h2>
+<p>From 5 to 12 December 2026, one researcher directed several AI assistants (Claude and Codex) on a set of tasks: rebuilding the group website, preparing talks and short films, writing the instructions the AI assistants follow, and keeping a record of the work.
+Producing results was quick. What slowed the work down was getting each result checked by someone other than its maker.
+One agent reported that the News section of the website was missing when it was not, and another reported that its automated checks had passed when the software had simply stopped running.</p>
+<div class="doors">
+<a class="door" href="r5s_tree_show.html"><strong>The tree, step by step</strong><span>Interactive. It plays by itself; click any point to jump there.</span></a>
+<a class="door" href="r5s_stats_page.html"><strong>Statistics, hour by hour</strong><span>Interactive. Click an hour to see the tree at that time.</span></a>
+</div>
+<p class="note">Printable versions: <a href="r5s_tree_combined.pdf">the tree with statistics and captions</a> (PDF, 240 KB) and <a href="r5s_tree.pdf">the tree alone</a> (PDF, 180 KB). The interactive pages are wide; they read best on a computer screen.</p>
+
+<h2>Three AI films of the same week</h2>
+<p>Three AI models each made a short film about the same tree, from the same instructions, without seeing each other's work. In this round, each AI added a screen about the AI team to its own earlier film, within a limit of 3 min 50 s. Which one tells the story best?</p>
+<div class="films">
+<figure><a class="film" href="films/Astra_tree.mp4"><img src="posters/Astra_tree.jpg" alt="Play the film made with Codex, GPT-6.3 Astra" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
+<figcaption>Codex, GPT-6.3 Astra<span class="meta">Thinking effort: high. Length 3 min 50 s</span></figcaption></figure>
+<figure><a class="film" href="films/Opus_tree.mp4"><img src="posters/Opus_tree.jpg" alt="Play the film made with Claude, Opus 5.5" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
+<figcaption>Claude, Opus 5.5<span class="meta">Thinking effort: high. Length 3 min 48 s</span></figcaption></figure>
+<figure><a class="film" href="films/Fable_tree.mp4"><img src="posters/Fable_tree.jpg" alt="Play the film made with Claude, Fable 5.2" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
+<figcaption>Claude, Fable 5.2<span class="meta">Thinking effort: high. Length 4 min 0 s, over the 3 min 50 s limit set for this round</span></figcaption></figure>
+</div>
+<p class="note">Click a picture to play the film (about 16 MB each).</p>
+
+<section class="ranking">
+<h2>Your ranking</h2>
+<p>Rank all three films in one comment, for example "1 Opus, 2 Astra, 3 Fable", and say why you put your first choice first.</p>
+<p class="note">Anyone can read the comments. To post, sign in with a free GitHub account (GitHub is a website where software projects are kept) and allow the comment service to use it. Your GitHub name and comment are public.</p>
+<div id="comments"><p class="note">Comments will open here soon.</p></div>
+</section>
+
+<h2>What the three AI models were asked to do</h2>
+<p>All three worked from one short set of written instructions. In plain words:</p>
+<p><strong>The tasks.</strong> Start the film with a title screen listing what the week produced: a website, a demonstration, new AI instructions, a paper and the tree itself. Later, add a screen about the AI team: the accounts, how they worked together, how much text the AI processed, and what that would have cost at the public pay-per-use price (shown in small print as an estimate, not an actual bill). Say how many lessons were recorded, and that some lessons were already being used before their status labels were updated. Whenever a caption reports a result, add a few words saying whether something was gained, lost, missed or corrected. If they wished, they could make a few small improvements of their own, but no redesign.</p>
+<dl class="sections">
+<dt>Requirements</dt>
+<dd>Take every number from one shared fact sheet. Make the music sound like one even soundtrack. Keep the film short, with time to read every caption. Keep the story and the look. List every change, and compare every unchanged picture with the earlier film. Check sound and picture against fixed standards. Work privately in a separate folder and publish nothing online.</dd>
+<dt>What to deliver</dt>
+<dd>The film for the web, a full-quality copy, the programs used to make it, and a report of every change with before-and-after pictures and the results of the checks.</dd>
+<dt>How each AI got its task</dt>
+<dd>One short message naming the instructions, the AI and its folder, sent only after its previous film had been accepted.</dd>
+<dt>Ideas, not rules</dt>
+<dd>Suggestions they could use or ignore: where the new screens could go, faint small text for details, and lines that appear one by one.</dd>
+<dt>Later: a smaller copy</dt>
+<dd>A copy of about 15 MB for the web that still looks almost the same as the original, checked picture by picture.</dd>
+<dt>Later: the team screen</dt>
+<dd>Show that one Claude account coordinated the others, when each account joined, and how many tasks each handled and how much text each processed. The film could run a little longer, up to a set time limit.</dd>
+</dl>
+
+<h2>How the three films were made</h2>
+<ol class="steps">
+<li>A coordinating AI wrote one set of instructions for all three, a second AI checked it, and the researcher approved it.</li>
+<li>Each of the three AI models worked alone in its own folder, starting from its own earlier film.</li>
+<li>Most later requests were posted on one shared message board. Each AI replied to say whether it had finished or could not continue.</li>
+<li>Each film was measured: how closely every picture matched the full-quality copy, how loud the sound was, how long the film ran, and how long each caption stayed on screen.</li>
+<li>Smaller copies were made for the web.</li>
+<li>The researcher watched the results; here, you can rank them too.</li>
+</ol>
+<p class="idea">The idea behind it: each AI got the same instructions and worked on its own; measurements checked the films; and a person judged the results.</p>
 </main>
-<footer><div class="wrap">Jiangyong Jia, Department of Chemistry, Stony Brook University. <a href="https://you.stonybrook.edu/jjialab/">Jia Lab website</a></div></footer>
 </body>
 </html>

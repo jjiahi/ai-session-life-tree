@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="author" content="Jiangyong Jia">
 <title>The session as a tree of life</title>
 <style>
   :root { color-scheme: light; font-family: system-ui, -apple-system, "Helvetica Neue", sans-serif; color: #182230; background: #f5f3ed; }
@@ -88,7 +87,7 @@
   <button id="play" type="button" aria-keyshortcuts="k">Play</button>
   <label id="delaybox" for="delay">every <input id="delay" type="number" min="0.5" max="60" step="0.5" value="1" aria-label="Seconds per step when playing"> s</label>
   <output id="progress" aria-live="polite"></output>
-  <a href="r5s_stats_page.html" title="Event gaps compress time only. Three-hour averages shift inward at the ends of recorded runs. Shorter runs show the recorded hourly rate. Dotted lines indicate missing records. 09 Dec 05:00 EST 26,340 tokens/h.">Statistics</a> <label><input id="dim" type="checkbox">dim the rest</label> <span class="byline" style="font-size:15px;font-weight:600;color:#3e4c59;white-space:nowrap;margin-left:28px">Made by Jiangyong Jia</span> <div id="threads" aria-label="Angle threads"></div>
+  <a href="r5s_stats_page.html" title="Event gaps compress time only. Three-hour averages shift inward at the ends of recorded runs. Shorter runs show the recorded hourly rate. Dotted lines indicate missing records. 09 Dec 05:00 EST 26,340 tokens/h.">Statistics</a> <label><input id="dim" type="checkbox">dim the rest</label> <div id="threads" aria-label="Angle threads"></div>
 </div>
 <div id="view"><div id="scroller" tabindex="0" role="region" aria-label="The tree, scrolls sideways"><div id="track"><div id="fit"><div id="crop"><svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6660 2332" role="img" aria-label="The session as a tree"><defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#a0aec0" stroke-width="3"/></pattern><clipPath id="frontclip"><rect id="frontrect" x="0" y="0" width="0" height="2332"/></clipPath></defs><rect x="0" y="0" width="6660" height="2332" fill="#fffdf8"/><g id="frame"><text x="40" y="46" font-size="40" text-anchor="start" font-weight="bold" fill="#1f2933">The session as a tree of life</text>
 <text class="opening" x="1875" y="30" font-size="24" text-anchor="start" font-weight="normal" fill="#52606d">The story of one long working session with several AI assistants, 5 to 12 December 2026, drawn as a tree of life. All times are US Eastern Standard Time (EST).</text>
@@ -2743,7 +2742,6 @@
   }
   const dyn = Array.from(svg.querySelectorAll(".dyn"));
 
-  // Round 11 of version 2: the scrolling view (DATA.view: the fixed scale, pixels per active hour).
   const VIEW = DATA.view;
   const scroller = document.getElementById("scroller"), track = document.getElementById("track");
   const fit = document.getElementById("fit"), crop = document.getElementById("crop");
@@ -3015,7 +3013,6 @@
   next.addEventListener("click", goNext);
   back.addEventListener("click", goBack);
   all.addEventListener("click", goAll);
-  // Round 10 of version 2: Play. Never starts by itself; one step every PLAY_MS from the current
   // step, stops at the last step; from the last step it starts again at step 1.
   // Round 10b: the delay box sets the seconds per step (0.5 to 60, default 1); the value is kept
   // in this browser (localStorage) and read again at every step, so a change applies at once.
@@ -3093,7 +3090,6 @@
   if (tm) for (const a of tm[1]) { const cb = document.getElementById("thr-" + a); if (cb && !cb.disabled) { cb.checked = true; document.body.classList.add("thr-" + a); } }
   const m = /step=(\d+)/.exec(location.hash);
   render(m ? +m[1] : 0);
-  // 2026-12-13: start playing when the page opens (not in the self test, not when the reader asks for reduced motion)
   if (!SELFTEST && !reduceMotion()) startPlay();
 
   // Self test, run by opening the page with #selftest: click forward to the end, then
@@ -3120,7 +3116,6 @@
       if (sign() !== s0 || s1 === s0) { out.ok = false; out.notes.push("thread " + a + " switch"); }
       out.notes.push("thread " + a + " on changes the drawing: " + (s1 !== s0));
     }
-    // Round 10 of version 2: Play is off until pressed, reads Pause while on, Next stops it,
     // and Play from the last step goes to step 1. Every timer is cleared before the end.
     if (playTimer !== null || play.textContent !== "Play") { out.ok = false; out.notes.push("play running before Play was pressed"); }
     if (LAST >= 1) {
@@ -3133,7 +3128,6 @@
       stopPlay();
       out.notes.push("play checks done");
     }
-    // Round 11 of version 2: no UTC time shown unless labelled (EST (UTC-5) is the label); the
     // scroll container is wider than its window at the chosen scale; the front line is in the
     // visible part after every step; Show all fits the whole tree, and a second press, or a step,
     // returns to the scrolling view.
