@@ -34,8 +34,11 @@
   .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 10px; }
   .door { display: block; padding: 16px 18px; border: 1px solid var(--rule); border-left: 4px solid var(--red); text-decoration: none; color: var(--ink); font-family: var(--sans); }
   .door strong { display: block; font-size: 17px; color: var(--red); margin-bottom: 4px; }
-  .door span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .door span { display: block; font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .door span b { color: var(--red); }
   .door:hover { background: var(--panel); }
+  .door .open { display: inline-block; margin-top: 10px; font: 600 14px var(--sans); font-style: normal; color: #fff; background: var(--red); border-radius: 6px; padding: 6px 12px; }
+  .door:hover .open { background: #7a0000; }
   .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0 8px; }
   .film { position: relative; display: block; }
   .film img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
@@ -98,18 +101,18 @@
 <header class="lab"><div class="wrap"><span>Jia Lab</span><a href="https://you.stonybrook.edu/jjialab/">Back to the Jia Lab website</a></div></header>
 <main class="wrap">
 <h1>Inside an AI session</h1>
-<p class="dek">A close look at how one researcher and a team of AI assistants worked together for a week: how each task was handed over, done, checked and corrected, and why this way of working succeeded, and where it did not.</p>
+<p class="dek">A close look at how one researcher used a single Claude Code session to coordinate a team of AI assistants over a week: how each task was handed over, done, checked and corrected, and what worked and what did not.</p>
 
 <figure class="hero"><a href="r5s_tree_show.html"><img src="img/tree-hero.jpg" width="1600" height="422" alt="The session drawn as a tree: coloured strands for tasks, numbered points for episodes, 5 to 12 December 2026"></a>
-<figcaption>One week of work, drawn like a family tree of tasks. Each coloured line is one task, and each numbered point marks one event in it.</figcaption></figure>
+<figcaption>One week of work, drawn as a tree of tasks. Each coloured line is one task, and each numbered point marks one event in it.</figcaption></figure>
 
-<h2>A week of work with AI assistants</h2>
-<p>From 5 to 12 December 2026, one researcher directed several AI assistants (Claude and Codex) on a set of tasks: rebuilding the group website, preparing talks and short films, writing the instructions the AI assistants follow, and keeping a record of the work.
+<h2>One week, one Claude Code session</h2>
+<p>From 5 to 12 December 2026, one researcher worked in a single long session with Claude, an AI assistant. That session coordinated the work and sent jobs to other AI accounts: three more Claude accounts, three Codex accounts and, from 11 December, one Gemini account, eight in all. The tasks: rebuilding the group website, preparing talks and short films, writing the instructions the AI assistants follow, and keeping a record of the work.
 Producing results was quick. What slowed the work down was getting each result checked by someone other than its maker.
-One agent reported that the News section of the website was missing when it was not, and another reported that its automated checks had passed when the software had simply stopped running.</p>
+One AI assistant reported that the News section of the website was missing when it was not, and another reported that its automated checks had passed when the software had simply stopped running.</p>
 <div class="doors">
-<a class="door" href="r5s_tree_show.html"><strong>The tree, step by step</strong><span>Interactive. It plays by itself; click any point to jump there.</span></a>
-<a class="door" href="r5s_stats_page.html"><strong>Statistics, hour by hour</strong><span>Interactive. Click an hour to see the tree at that time.</span></a>
+<a class="door" href="r5s_tree_show.html"><strong>The tree, step by step</strong><span>It plays by itself; click any point to jump there.</span><em class="open">Open the tree</em></a>
+<a class="door" href="r5s_stats_page.html"><strong>Statistics, hour by hour</strong><span>Click an hour to see the tree at that time.</span><em class="open">Open the statistics</em></a>
 </div>
 <p class="note">Printable versions: <a href="r5s_tree_combined.pdf">the tree with statistics and captions</a> (PDF, 240 KB) and <a href="r5s_tree.pdf">the tree alone</a> (PDF, 180 KB). The interactive pages are wide; they read best on a computer screen.</p>
 
@@ -149,7 +152,7 @@ One agent reported that the News section of the website was missing when it was 
 </div></details>
 </li>
 <li><h3>Share your ranking <span class="opt">(optional)</span></h3>
-<p class="note">Copy your ranking and paste it in a comment below. To post, sign in with a free GitHub account (GitHub is a website where software projects are kept) and allow the comment service to use it. Anyone can read the comments, and your GitHub name is shown with yours.</p>
+<p class="note">Copy your ranking and paste it in a comment below. To post, sign in with a free GitHub account (GitHub is a website where software projects are kept) and allow the comment service to use it. Anyone can read the comments, and your GitHub name appears beside your comment.</p>
 <div id="comments"><p class="note">Comments will open here soon.</p></div>
 </li>
 </ol>
@@ -177,10 +180,10 @@ One agent reported that the News section of the website was missing when it was 
 
 <h2>What the three AI models were asked to do</h2>
 <p>All three worked from one short set of written instructions. In plain words:</p>
-<p><strong>The tasks.</strong> Start the film with a title screen listing what the week produced: a website, a demonstration, new AI instructions, a paper and the tree itself. Later, add a screen about the AI team: the accounts, how they worked together, how much text the AI processed, and what that would have cost at the public pay-per-use price (shown in small print as an estimate, not an actual bill). Say how many lessons were recorded, and that some lessons were already being used before their status labels were updated. Whenever a caption reports a result, add a few words saying whether something was gained, lost, missed or corrected. If they wished, they could make a few small improvements of their own, but no redesign.</p>
+<p><strong>The tasks.</strong> Start the film with a title screen listing what the week produced: a website, a demonstration, new AI instructions, a paper and the tree itself. Then add a screen about the AI team: that one Claude session coordinated the other accounts, when each account joined, how many tasks each handled, how they worked together, how much text the AI processed, and what that would have cost at the public pay-per-use price (shown in small print as an estimate, not an actual bill). Say how many lessons were recorded, and that some lessons were already being used before their status labels were updated. Whenever a caption reports a result, add a few words saying whether something was gained, lost, missed or corrected. If they wished, they could make a few small improvements of their own, but no redesign.</p>
 <dl class="sections">
 <dt>Requirements</dt>
-<dd>Take every number from one shared fact sheet. Make the music sound like one even soundtrack. Keep the film short, with time to read every caption. Keep the story and the look. List every change, and compare every unchanged picture with the earlier film. Check sound and picture against fixed standards. Work privately in a separate folder and publish nothing online.</dd>
+<dd>Take every number from one shared fact sheet. Make the music sound like one even soundtrack. Keep the film short, with time to read every caption. Keep the story and the look. List every change, and compare the parts meant to stay unchanged with the earlier film. Check sound and picture against fixed standards. Work privately in a separate folder and leave publishing to the researcher.</dd>
 <dt>What to deliver</dt>
 <dd>The film for the web, a full-quality copy, the programs used to make it, and a report of every change with before-and-after pictures and the results of the checks.</dd>
 <dt>How each AI got its task</dt>
@@ -188,18 +191,18 @@ One agent reported that the News section of the website was missing when it was 
 <dt>Ideas, not rules</dt>
 <dd>Suggestions they could use or ignore: where the new screens could go, faint small text for details, and lines that appear one by one.</dd>
 <dt>Later: a smaller copy</dt>
-<dd>A copy of about 15 MB for the web that still looks almost the same as the original, checked picture by picture.</dd>
-<dt>Later: the team screen</dt>
-<dd>Show that one Claude account coordinated the others, when each account joined, and how many tasks each handled and how much text each processed. The film could run a little longer, up to a set time limit.</dd>
+<dd>A copy of about 16 MB for the web that still looks almost the same as the full-quality film, checked picture by picture.</dd>
+<dt>Length</dt>
+<dd>With the new team screen, the film could run a little longer, up to 3 min 50 s.</dd>
 </dl>
 
 <h2>How the three films were made</h2>
 <ol class="steps">
-<li>A coordinating AI wrote one set of instructions for all three, a second AI checked it, and the researcher approved it.</li>
+<li>The coordinating Claude session wrote one set of instructions for all three, Codex and a second Claude model checked them, and the researcher approved them.</li>
 <li>Each of the three AI models worked alone in its own folder, starting from its own earlier film.</li>
 <li>Most later requests were posted on one shared message board. Each AI replied to say whether it had finished or could not continue.</li>
-<li>Each film was measured: how closely every picture matched the full-quality copy, how loud the sound was, how long the film ran, and how long each caption stayed on screen.</li>
-<li>Smaller copies were made for the web.</li>
+<li>Each film was measured: how loud the sound was, how long the film ran, and how long each caption stayed on screen.</li>
+<li>Smaller copies were made for the web, and each was compared picture by picture with its full-quality film.</li>
 <li>The researcher watched the results; here, you can rank them too.</li>
 </ol>
 <p class="idea">The idea behind it: each AI got the same instructions and worked on its own; measurements checked the films; and a person judged the results.</p>
