@@ -77,6 +77,7 @@
   .reveal summary::-webkit-details-marker { display: none; }
   .reveal.locked summary { color: #9aa1a7; border-color: #c9ced2; cursor: not-allowed; }
   .rsteps .opt { font-weight: 400; color: var(--muted); font-size: 15px; }
+  .tally { font: 15px/1.45 var(--sans); color: var(--ink); background: #fff; border: 1px dashed var(--rule); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
   .reveal[open] summary { background: var(--red); color: #fff; }
   .makers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
   .makers div { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; font-family: var(--sans); }
@@ -122,11 +123,11 @@ One AI assistant reported that the News section of the website was missing when 
 <h2>Three AI films of the same week</h2>
 <p>Three AI models each made a short film about the same tree, from the same instructions, without seeing each other's work. In this round, each AI added a screen about the AI team to its own earlier film, within a limit of 3 min 50 s. The makers are hidden, so you can judge the films alone. Which one tells the story best?</p>
 <div class="films">
-<figure><a class="film" href="films/film-a.mp4"><img src="posters/film-a.jpg" alt="Play the film by Model A" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
+<figure><a class="film" href="films/film-a.mp4" data-goatcounter-click="film-a" data-goatcounter-title="Film A played"><img src="posters/film-a.jpg" alt="Play the film by Model A" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
 <figcaption>Model A<span class="meta">Thinking effort: high<br>Length 3&nbsp;min 50&nbsp;s</span></figcaption></figure>
-<figure><a class="film" href="films/film-b.mp4"><img src="posters/film-b.jpg" alt="Play the film by Model B" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
+<figure><a class="film" href="films/film-b.mp4" data-goatcounter-click="film-b" data-goatcounter-title="Film B played"><img src="posters/film-b.jpg" alt="Play the film by Model B" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
 <figcaption>Model B<span class="meta">Thinking effort: high<br>Length 4&nbsp;min 0&nbsp;s</span></figcaption></figure>
-<figure><a class="film" href="films/film-c.mp4"><img src="posters/film-c.jpg" alt="Play the film by Model C" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
+<figure><a class="film" href="films/film-c.mp4" data-goatcounter-click="film-c" data-goatcounter-title="Film C played"><img src="posters/film-c.jpg" alt="Play the film by Model C" width="960" height="540"><span class="play" aria-hidden="true">&#9654;</span></a>
 <figcaption>Model C<span class="meta">Thinking effort: high<br>Length 3&nbsp;min 48&nbsp;s</span></figcaption></figure>
 </div>
 <p class="note sound"><span aria-hidden="true">&#128266;</span> <strong>The films have music, so turn your sound on.</strong> Click a picture to play (about 16 MB each).</p>
@@ -145,14 +146,15 @@ One AI assistant reported that the News section of the website was missing when 
 <textarea id="why" rows="2" placeholder="For example: it tells the story most clearly."></textarea>
 <div class="result"><output id="rank-text">Pick a film for each place.</output><button type="button" id="copy" disabled>Copy my ranking</button></div>
 </li>
-<li><h3>See who made each film</h3>
+<li><h3>See which AI model made each film</h3>
 <p class="note" id="lock-note">Rank all three films first. No sign-in is needed.</p>
 <details class="reveal" id="reveal"><summary>Reveal the makers</summary>
 <div class="makers">
 <div><b>A</b><span>Codex, GPT-6.3 Astra</span><small>Thinking effort: high</small></div>
 <div><b>B</b><span>Claude, Fable 5.2</span><small>Thinking effort: high</small></div>
 <div><b>C</b><span>Claude, Opus 5.5</span><small>Thinking effort: high</small></div>
-</div></details>
+</div>
+<p class="tally" id="tally" hidden></p></details>
 </li>
 <li><h3>Share your ranking <span class="opt">(optional)</span></h3>
 <p class="note">Copy your ranking and paste it in a comment below. To post, sign in with a free GitHub account (GitHub is a website where software projects are kept) and allow the comment service to use it. Anyone can read the comments, and your GitHub name appears beside your comment.</p>
@@ -175,6 +177,14 @@ One AI assistant reported that the News section of the website was missing when 
  var rv=document.getElementById('reveal'),ln=document.getElementById('lock-note');
  function lock(){var ok=!btn.disabled;rv.classList.toggle('locked',!ok);ln.hidden=ok;if(!ok)rv.open=false;}
  rv.addEventListener('toggle',function(){if(btn.disabled)rv.open=false;});
+ var GC='https://aitree.goatcounter.com',sent=false,tl=document.getElementById('tally');
+ function n(p){return fetch(GC+'/counter/'+encodeURIComponent(p)+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0;},function(){return 0;});}
+ function tally(){Promise.all([n('rank-1st-A'),n('rank-1st-B'),n('rank-1st-C')]).then(function(c){var t=c[0]+c[1]+c[2];if(!t)return;tl.textContent='First choice so far, from '+t+' anonymous ranking'+(t>1?'s':'')+' on this page: A '+c[0]+', B '+c[1]+', C '+c[2]+'. Counts update within minutes and are approximate.';tl.hidden=false;});}
+ rv.addEventListener('toggle',function(){if(!rv.open||btn.disabled)return;
+  if(!sent&&window.goatcounter&&window.goatcounter.count){sent=true;var r=[sel(1),sel(2),sel(3)];
+   window.goatcounter.count({path:'rank-1st-'+r[0],title:'First choice '+r[0],event:true});
+   window.goatcounter.count({path:'rank-order-'+r.join('-'),title:'Order '+r.join(' '),event:true});}
+  tally();});
  pick.addEventListener('change',lock);why.addEventListener('input',lock);lock();why.addEventListener('input',upd);
  btn.addEventListener('click',function(){var t=out.textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy my ranking';},1800);},function(){btn.textContent='Select the text and copy it';});});
@@ -211,5 +221,6 @@ One AI assistant reported that the News section of the website was missing when 
 </ol>
 <p class="idea">The idea behind it: each AI got the same instructions and worked on its own; measurements checked the films; and a person judged the results.</p>
 </main>
+<script data-goatcounter="https://aitree.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
