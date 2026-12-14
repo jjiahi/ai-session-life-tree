@@ -177,14 +177,22 @@ One AI assistant reported that the News section of the website was missing when 
  var rv=document.getElementById('reveal'),ln=document.getElementById('lock-note');
  function lock(){var ok=!btn.disabled;rv.classList.toggle('locked',!ok);ln.hidden=ok;if(!ok)rv.open=false;}
  rv.addEventListener('toggle',function(){if(btn.disabled)rv.open=false;});
- var GC='https://aitree.goatcounter.com',sent=false,tl=document.getElementById('tally');
- function n(p){return fetch(GC+'/counter/'+encodeURIComponent(p)+'.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0;},function(){return 0;});}
- function tally(){Promise.all([n('rank-1st-A'),n('rank-1st-B'),n('rank-1st-C')]).then(function(c){var t=c[0]+c[1]+c[2];if(!t){if(sent){tl.textContent='Thank you: your ranking was counted. The tally of all rankings appears here within a few minutes.';tl.hidden=false;}return;}tl.textContent='First choice so far, from '+t+' anonymous ranking'+(t>1?'s':'')+' on this page: A '+c[0]+', B '+c[1]+', C '+c[2]+'. Counts update within minutes and are approximate.';tl.hidden=false;});}
+ var sent=false,tl=document.getElementById('tally'),AB='https://abacus.jasoncameron.dev',NS='jjiahi-ai-tree',VK='aitree-voted';
+ function ab(op,k){return fetch(AB+'/'+op+'/'+NS+'/'+k,{cache:'no-store'}).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return j.value||0;},function(){return null;});}
+ function voted(){try{return localStorage.getItem(VK);}catch(e){return null;}}
+ function show(c,note){if(c.indexOf(null)>=0){tl.textContent='The live tally could not be loaded just now. '+note;tl.hidden=false;return;}var t=c[0]+c[1]+c[2];
+  tl.textContent='First choice so far: A '+c[0]+', B '+c[1]+', C '+c[2]+' (from '+t+' ranking'+(t==1?'':'s')+'). '+note;tl.hidden=false;}
+ function tally(){var r=[sel(1),sel(2),sel(3)],prev=voted();
+  if(prev){Promise.all([ab('get','rank1-A'),ab('get','rank1-B'),ab('get','rank1-C')]).then(function(c){show(c,'Your ranking from this browser was already counted.');});return;}
+  try{localStorage.setItem(VK,r.join(''));}catch(e){}
+  ab('hit','order-'+r.join('-'));
+  var g={A:'get',B:'get',C:'get'};g[r[0]]='hit';
+  Promise.all([ab(g.A,'rank1-A'),ab(g.B,'rank1-B'),ab(g.C,'rank1-C')]).then(function(c){show(c,'Your first choice, '+r[0]+', is included.');});}
  rv.addEventListener('toggle',function(){if(!rv.open||btn.disabled)return;
-  if(!sent&&window.goatcounter&&window.goatcounter.count){sent=true;var r=[sel(1),sel(2),sel(3)];
+  if(!sent){sent=true;if(window.goatcounter&&window.goatcounter.count&&!voted()){var r=[sel(1),sel(2),sel(3)];
    window.goatcounter.count({path:'rank-1st-'+r[0],title:'First choice '+r[0],event:true});
    window.goatcounter.count({path:'rank-order-'+r.join('-'),title:'Order '+r.join(' '),event:true});}
-  tally();setTimeout(tally,5000);setTimeout(tally,20000);});
+   tally();}});
  pick.addEventListener('change',lock);why.addEventListener('input',lock);lock();why.addEventListener('input',upd);
  btn.addEventListener('click',function(){var t=out.textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy my ranking';},1800);},function(){btn.textContent='Select the text and copy it';});});
