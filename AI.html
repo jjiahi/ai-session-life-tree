@@ -178,7 +178,7 @@ One AI assistant reported that the News section of the website was missing when 
  function lock(){var ok=!btn.disabled;rv.classList.toggle('locked',!ok);ln.hidden=ok;if(!ok)rv.open=false;}
  rv.addEventListener('toggle',function(){if(btn.disabled)rv.open=false;});
  var GC='https://aitree.goatcounter.com',sent=false,tl=document.getElementById('tally');
- function n(p){return fetch(GC+'/counter/'+encodeURIComponent(p)+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0;},function(){return 0;});}
+ function n(p){return fetch(GC+'/counter/'+encodeURIComponent(p)+'.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0;},function(){return 0;});}
  function tally(){Promise.all([n('rank-1st-A'),n('rank-1st-B'),n('rank-1st-C')]).then(function(c){var t=c[0]+c[1]+c[2];if(!t){if(sent){tl.textContent='Thank you: your ranking was counted. The tally of all rankings appears here within a few minutes.';tl.hidden=false;}return;}tl.textContent='First choice so far, from '+t+' anonymous ranking'+(t>1?'s':'')+' on this page: A '+c[0]+', B '+c[1]+', C '+c[2]+'. Counts update within minutes and are approximate.';tl.hidden=false;});}
  rv.addEventListener('toggle',function(){if(!rv.open||btn.disabled)return;
   if(!sent&&window.goatcounter&&window.goatcounter.count){sent=true;var r=[sel(1),sel(2),sel(3)];
